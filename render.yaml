@@ -1,0 +1,21 @@
+# Configuración para Render (render.com): New + → Blueprint → elegir este repositorio.
+services:
+  - type: web
+    name: detector-ia-video
+    runtime: docker
+    plan: standard          # 2 GB de RAM: Whisper + ffmpeg no caben en menos
+    region: oregon
+    healthCheckPath: /salud
+    disk:
+      name: trabajos
+      mountPath: /data      # videos e informes sobreviven a reinicios
+      sizeGB: 20
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false         # Render la pide al crear el servicio
+      - key: CLAVE_EQUIPO
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MAX_SIMULTANEOS
+        value: "1"
