@@ -4,7 +4,22 @@ Sube un video y recibe un informe para el editor: qué partes se sienten "hechas
 o en piloto automático (guion, voz, imagen, edición, música, subtítulos), en qué segundo,
 por qué, y qué cambiar.
 
-## Cómo funciona
+## Cómo se ve
+
+Subes el video (y si quieres, contexto: marca, tipo de pieza):
+
+![Pantalla para subir videos](docs/inicio.png)
+
+A los pocos minutos sale el informe: un puntaje de 0 a 100 de qué tan "hecho con IA" se
+siente, las 3 cosas a cambiar primero, y cada hallazgo con su segundo exacto, el cuadro
+del video, por qué suena a IA y qué hacer. Al hacer clic en un tiempo, el video salta ahí.
+
+![Informe de ejemplo](docs/informe.png)
+
+*Este informe es un ejemplo ilustrativo hecho con un video de prueba (placas de color y
+una voz sintética con un guion lleno de clichés), no un cliente real.*
+
+## Cómo funciona por dentro
 
 1. **ffmpeg** mide el video: cortes de escena, ritmo del montaje, pausas del audio.
 2. Saca **un cuadro por plano** (hasta 40).
